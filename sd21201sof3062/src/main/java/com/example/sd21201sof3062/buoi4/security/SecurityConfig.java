@@ -48,11 +48,12 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
-//                .cors(Customizer.withDefaults())
+                .cors(Customizer.withDefaults())
 //                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(
                         auth -> auth
                                 .requestMatchers("/buoi1/**").permitAll()
+                                .requestMatchers("/buoi4/**").permitAll()
                                 .requestMatchers("/v1/user/**").hasRole("USER")
                                 .requestMatchers("/v1/admin/**").hasRole("ADMIN")
                                 .anyRequest().authenticated()

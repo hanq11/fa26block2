@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<!--Yeu cau:
+Load cbb: Ten tac gia len cbb
+Load table:
+    Ma sach, Ten sach, Nam xuat ban, Ma tac gia, Ten tac gia
+-->
+<!--<select>-->
+<!--    &lt;!&ndash;    <span th:text="${}"></span>&ndash;&gt;-->
+<!--    &lt;!&ndash;    <c:foreach></c:foreach>&ndash;&gt;-->
+<!--    <option th:each="tg : ${listTacGia}">-->
+<!--        <span th:text="${tg.tenTacGia}"></span>-->
+<!--    </option>-->
+<!--</select>-->
+
+Them sach
+<form action="/buoi11/them" method="post">
+    ma sach: <input type="text" name="maSach"> <br>
+    ten sach: <input type="text" name="tenSach"> <br>
+    nam xuat ban: <input type="text" name="namXuatBan"> <br>
+    Ten tac gia: <select name="tacGiaID">
+        <!--    1 the co the chua nhieu th:-->
+        <option th:each="tg : ${listTacGia}"
+                th:text="${tg.tenTacGia}"
+                th:value="${tg.id}">
+        </option>
+    </select>
+    <br>
+    <button>Them</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Ma sach</th>
+        <th>Ten sach</th>
+        <th>Nam xuat ban</th>
+        <th>Ma tac gia</th>
+        <th>Ten tac gia</th>
+        <th>Hanh dong</th>
+    </tr>
+    </thead>
+    <tbody>
+        <tr th:each="s : ${listSach}">
+            <td th:text="${s.maSach}"></td>
+            <td th:text="${s.tenSach}"></td>
+            <td th:text="${s.namXuatBan}"></td>
+            <td th:text="${s.tacGiaID.maTacGia}"></td>
+            <td th:text="${s.tacGiaID.tenTacGia}"></td>
+            <td>
+                <a th:href="@{|/buoi11/${s.id}|}">View update</a>
+                <a th:href="@{|/buoi11/xoa?id=${s.id}|}">Xoa</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

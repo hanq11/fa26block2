@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    Sua sach
+    <form action="/buoi11/sua" method="post">
+        id: <input type="text" name="id" th:value="${sach.id}"> <br>
+        ma sach: <input type="text" name="maSach" th:value="${sach.maSach}"> <br>
+        ten sach: <input type="text" name="tenSach" th:value="${sach.tenSach}"> <br>
+        nam xuat ban: <input type="text" name="namXuatBan" th:value="${sach.namXuatBan}"> <br>
+        Ten tac gia:
+        <select name="tacGiaID">
+            <!--    1 the co the chua nhieu th:-->
+            <option th:each="tg : ${listTacGia}"
+                    th:text="${tg.tenTacGia}"
+                    th:value="${tg.id}"
+                    th:selected="${tg.id == sach.tacGiaID.id}">
+            </option>
+        </select>
+        <br>
+        <button>Sua</button>
+    </form>
+</body>
+</html>

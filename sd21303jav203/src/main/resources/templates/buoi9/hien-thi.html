@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    Them san pham
+    <br>
+    <form action="/buoi9/them" method="post">
+        Ten <input type="text" name="ten"> <br>
+        Gia: <input type="text" name="gia"> <br>
+        Con bao hanh:
+            Con <input type="radio" name="conBaoHanh" value="true">
+            Het <input type="radio" name="conBaoHanh" value="false">
+        <br>
+        <button>Them</button>
+    </form>
+    <br>
+    <table>
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>ten</th>
+                <th>gia</th>
+                <th>con bao hanh</th>
+                <th>hanh dong</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="sanPham : ${listSanPham}">
+                <tr>
+                    <td th:text="${sanPham.id}"></td>
+                    <td th:text="${sanPham.ten}"></td>
+                    <td th:text="${sanPham.gia}"></td>
+                    <td th:text="${sanPham.conBaoHanh == true ? 'Con' : 'Het'}"></td>
+                    <td>
+                        <a th:href="@{|/buoi9/view-update/${sanPham.id}|}">View update</a>
+                        <a th:href="@{|/buoi9/xoa?id=${sanPham.id}|}">Xoa</a>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+</body>
+</html>

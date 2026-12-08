@@ -22,17 +22,24 @@ Load table:
 <!--</select>-->
 
 Them sach
-<form action="/buoi11/them" method="post">
-    ma sach: <input type="text" name="maSach"> <br>
-    ten sach: <input type="text" name="tenSach"> <br>
-    nam xuat ban: <input type="text" name="namXuatBan"> <br>
-    Ten tac gia: <select name="tacGiaID">
+<form action="/buoi11/them" method="post" th:object="${sach}">
+    ma sach: <input type="text" th:field="*{maSach}">
+    <i th:errors="*{maSach}"></i>
+    <br>
+    ten sach: <input type="text" name="tenSach" th:field="*{tenSach}">
+    <i th:errors="*{tenSach}"></i>
+    <br>
+    nam xuat ban: <input type="text" name="namXuatBan" th:field="*{namXuatBan}">
+    <i th:errors="*{namXuatBan}"></i>
+    <br>
+    Ten tac gia: <select th:field="*{tacGiaID}">
         <!--    1 the co the chua nhieu th:-->
         <option th:each="tg : ${listTacGia}"
                 th:text="${tg.tenTacGia}"
                 th:value="${tg.id}">
         </option>
     </select>
+    <i th:errors="*{tacGiaID}"></i>
     <br>
     <button>Them</button>
 </form>
